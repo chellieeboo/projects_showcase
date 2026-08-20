@@ -7,7 +7,7 @@
 public class InheritanceDemo {
     
     public static void main(String[] args) {
-        System.out.println("👨‍👩‍👧‍👦 INHERITANCE DEMONSTRATION");
+        System.out.println("INHERITANCE DEMONSTRATION");
         System.out.println("=".repeat(40));
         
         // Create different types of people
@@ -16,18 +16,18 @@ public class InheritanceDemo {
         Staff staff = new Staff("Ms. Cruz", 35, "Registrar", 30000);
         
         // Display their information
-        System.out.println("\n📚 STUDENT:");
+        System.out.println("\nSTUDENT:");
         student.displayInfo();
         System.out.println("Status: " + student.getStatus(85.5));
         
-        System.out.println("\n👨‍🏫 TEACHER:");
+        System.out.println("\nTEACHER:");
         teacher.displayInfo();
         
-        System.out.println("\n📋 STAFF:");
+        System.out.println("\nSTAFF:");
         staff.displayInfo();
         
         // Show polymorphism
-        System.out.println("\n🔄 POLYMORPHISM DEMO:");
+        System.out.println("\nPOLYMORPHISM DEMO:");
         System.out.println("All people can introduce themselves differently:");
         
         Person[] people = {student, teacher, staff};
@@ -83,9 +83,9 @@ class Student extends Person {
     // Student-specific method
     public String getStatus(double grade) {
         if (grade >= 75) {
-            return "✅ PASSING";
+            return "PASSING";
         } else {
-            return "❌ FAILING";
+            return "FAILING";
         }
     }
     
