@@ -1,7 +1,7 @@
 public class PolymorphismDemo {
     
     public static void main(String[] args) {
-        System.out.println("🔄 POLYMORPHISM WITH INTERFACES");
+        System.out.println("POLYMORPHISM WITH INTERFACES");
         System.out.println("=".repeat(40));
         
         // Create objects
@@ -10,24 +10,24 @@ public class PolymorphismDemo {
         Payment gcash = new GCashPayment("09171234567");
         
         // Process payments (all through the same interface)
-        System.out.println("\n💳 CREDIT CARD:");
+        System.out.println("\nCREDIT CARD:");
         creditCard.processPayment(1500.50);
         
-        System.out.println("\n📧 PAYPAL:");
+        System.out.println("\nPAYPAL:");
         paypal.processPayment(750.00);
         
-        System.out.println("\n📱 GCASH:");
+        System.out.println("\nGCASH:");
         gcash.processPayment(250.75);
         
         // Show list of all payments
-        System.out.println("\n📋 PAYMENT SUMMARY:");
+        System.out.println("\nPAYMENT SUMMARY:");
         Payment[] payments = {creditCard, paypal, gcash};
         for (Payment p : payments) {
             p.showDetails();
         }
         
         // Show total amount
-        System.out.println("\n💵 TOTAL AMOUNT PROCESSED:");
+        System.out.println("\nTOTAL AMOUNT PROCESSED:");
         double total = 0;
         for (Payment p : payments) {
             total += p.getLastAmount();
@@ -63,11 +63,11 @@ class CreditCardPayment implements Payment {
     
     @Override
     public void processPayment(double amount) {
-        System.out.println("💰 Processing Credit Card Payment...");
+        System.out.println("Processing Credit Card Payment...");
         System.out.println("Card Holder: " + cardHolderName);
         System.out.println("Card Number: " + maskCardNumber(cardNumber));
         System.out.printf("Amount: ₱%.2f\n", amount);
-        System.out.println("✅ Payment Successful!");
+        System.out.println("Payment Successful!");
         this.lastAmount = amount;
     }
     
@@ -105,10 +105,10 @@ class PayPalPayment implements Payment {
     
     @Override
     public void processPayment(double amount) {
-        System.out.println("💰 Processing PayPal Payment...");
+        System.out.println("Processing PayPal Payment...");
         System.out.println("Email: " + email);
         System.out.printf("Amount: ₱%.2f\n", amount);
-        System.out.println("✅ Payment Successful!");
+        System.out.println("Payment Successful!");
         this.lastAmount = amount;
     }
     
@@ -138,10 +138,10 @@ class GCashPayment implements Payment {
     
     @Override
     public void processPayment(double amount) {
-        System.out.println("💰 Processing GCash Payment...");
+        System.out.println("Processing GCash Payment...");
         System.out.println("Mobile Number: " + phoneNumber);
         System.out.printf("Amount: ₱%.2f\n", amount);
-        System.out.println("✅ Payment Successful!");
+        System.out.println("Payment Successful!");
         this.lastAmount = amount;
     }
     
