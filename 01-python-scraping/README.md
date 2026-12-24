@@ -4,18 +4,12 @@ This folder contains my Python web scraping projects that demonstrate my ability
 
 ## Projects
 
-### 1. Book Scraper (`scraper.py`)
-
-- **Website:** books.toscrape.com
-- **Data extracted:** Book titles and prices
-- **Output:** `books_output.csv`
-
-### 2. Product Scraper (`scraper_products.py`)
+### 1. Books Scraper (`books_scraper.py`)
 
 - **Website:** books.toscrape.com (e-commerce demo)
-- **Data extracted:** Product titles, prices (raw + numeric), ratings (word + numeric), and availability
+- **Data extracted:** Book titles, prices (raw + numeric), ratings (word + numeric), and availability
 - **Coverage:** Scrapes **all pages** of the catalog (~1000 books), not just the homepage
-- **Output:** `products_output_sample.csv`
+- **Output:** `books_output_sample.csv`
 
 ### 3. Quotes Scraper (`quotes_scraper.py`)
 
@@ -27,13 +21,13 @@ This folder contains my Python web scraping projects that demonstrate my ability
 
 ## Sample Output
 
-**`products_output_sample.csv`**
+**`books_output_sample.csv`**
 
-| Title                | Price  | Rating | Availability |
-| -------------------- | ------ | ------ | ------------ |
-| A Light in the Attic | £51.77 | Three  | In stock     |
-| Tipping the Velvet   | £53.74 | One    | In stock     |
-| Sharp Objects        | £47.82 | Four   | In stock     |
+| Title                | Price  | Price (float) | Rating | Rating (number) | Availability |
+| -------------------- | ------ | ------------- | ------ | --------------- | ------------ |
+| A Light in the Attic | £51.77 | 51.77         | Three  | 3               | In stock     |
+| Tipping the Velvet   | £53.74 | 53.74         | One    | 1               | In stock     |
+| Sharp Objects        | £47.82 | 47.82         | Four   | 4               | In stock     |
 
 **`quotes_output_sample.csv`**
 
@@ -42,7 +36,7 @@ This folder contains my Python web scraping projects that demonstrate my ability
 | "The world as we have created it is a process of our thinking..." | Albert Einstein | change, deep-thoughts, thinking, world |
 | "It is our choices, Harry, that show what we truly are..."        | J.K. Rowling    | abilities, choices                     |
 
-Full sample files are included in this folder as `products_output_sample.csv`, `quotes_output_sample.csv`, and `quotes_output_sample.json`, so anyone browsing the repo can preview the results without running the code.
+Full sample files are included in this folder as `books_output_sample.csv`, `quotes_output_sample.csv`, and `quotes_output_sample.json`, so anyone browsing the repo can preview the results without running the code.
 
 ## Tests
 
@@ -86,10 +80,11 @@ python -m unittest discover tests
    pip install requests beautifulsoup4
    ```
 
-2. Run the scraper:
+**Replace it with this:**
 
-   ```bash
-   python quotes_scraper.py
-   ```
+```markdown
+python quotes_scraper.py
+python books_scraper.py
+```
 
 3. Outputs are written to `quotes_output.csv` and `quotes_output.json` in this folder. Both are gitignored; committed reference outputs are `quotes_output_sample.csv` and `quotes_output_sample.json`.

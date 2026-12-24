@@ -10,9 +10,8 @@ from bs4 import BeautifulSoup  # for parsing the HTML we get back
 import csv                # for writing our results to a CSV file
 import time                # for adding delays between requests
 
-
-def scrape_products():
-    """Scrape all product data from books.toscrape.com (all pages)"""
+def scrape_books():
+    """Scrape all book data from books.toscrape.com (all pages)"""
 
     # This is the homepage of the site (page 1)
     base_url = "http://books.toscrape.com/"
@@ -31,8 +30,7 @@ def scrape_products():
     rating_map = {
         'One': 1, 'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5
     }
-
-    products = []   # this list will hold all the scraped books as dictionaries
+    books_list = []
     page_num = 1    # we start scraping from page 1
 
     try:
@@ -45,6 +43,7 @@ def scrape_products():
             # than 10 seconds to respond, stop waiting and raise an error instead
             # of hanging forever.
             response = requests.get(url, headers=headers, timeout=10)
+            response.encoding = 'utf-8'
 
             # If the page doesn't exist (404), it means we've scraped every page
             # already, so we stop the loop here.
@@ -88,8 +87,8 @@ def scrape_products():
                 availability = book.find('p', class_='instock availability')
                 in_stock = availability.text.strip() if availability else 'Unknown'
 
-                # Save this book's data as a dictionary and add it to our products list
-                products.append({
+                # Save this book's data as a dictionary and add it to our books list
+                books_list.append({
                     'Title': title,
                     'Price': price_text,
                     'Price (float)': price_value,
@@ -99,7 +98,7 @@ def scrape_products():
                 })
 
             # Let us know in the terminal that this page is done
-            print(f"📄 Scraped page {page_num} ({len(books)} books)")
+            print(f"Scraped page {page_num} ({len(books)} books)")
 
             page_num += 1   # move on to the next page
             time.sleep(1)   # wait 1 second before the next request, so we don't spam the server
@@ -107,38 +106,37 @@ def scrape_products():
         # ------------------------------------------------
         # Once all pages are scraped, save everything to CSV
         # ------------------------------------------------
-        filename = 'products_output.csv'
+        filename = 'books_output.csv'
         # encoding='utf-8-sig' makes sure special characters (like £) show up correctly in Excel
         with open(filename, 'w', newline='', encoding='utf-8-sig') as file:
             fieldnames = ['Title', 'Price', 'Price (float)', 'Rating', 'Rating (number)', 'Availability']
             writer = csv.DictWriter(file, fieldnames=fieldnames)
             writer.writeheader()       # write the column headers first
-            writer.writerows(products) # write all the book rows
-
-        print(f"\n✅ Successfully scraped {len(products)} products across {page_num - 1} pages!")
-        print(f"📁 Data saved to {filename}")
+            writer.writerows(books_list) # write all the book rows
+        print(f"Successfully scraped {len(books_list)} books across {page_num - 1} pages!")
+        print(f"Data saved to {filename}")
 
         # Print a sample so we can quickly check the data looks correct
-        if products:
-            print("\n📊 Sample Data:")
-            print(f"Title: {products[0]['Title']}")
-            print(f"Price: {products[0]['Price']}")
-            print(f"Rating: {products[0]['Rating']} ({products[0]['Rating (number)']}/5)")
-            print(f"Available: {products[0]['Availability']}")
+        if books_list:
+            print("\nSample Data:")
+            print(f"Title: {books_list[0]['Title']}")
+            print(f"Price: {books_list[0]['Price']}")
+            print(f"Rating: {books_list[0]['Rating']} ({books_list[0]['Rating (number)']}/5)")
+            print(f"Available: {books_list[0]['Availability']}")
 
-        return products
+        return books_list
 
     # If something goes wrong with the request itself (no internet, site down, etc.)
     except requests.exceptions.RequestException as e:
-        print(f"❌ Error fetching website: {e}")
+        print(f"Error fetching website: {e}")
         return []
     # Catch-all for any other unexpected error, so the script doesn't just crash silently
     except Exception as e:
-        print(f"❌ An unexpected error occurred: {e}")
+        print(f"An unexpected error occurred: {e}")
         return []
 
 
-# This makes sure scrape_products() only runs when the script is run directly,
+# This makes sure scrape_books() only runs when the script is run directly,
 # not when it's imported into another file
 if __name__ == "__main__":
-    scrape_products()
+    scrape_books()
