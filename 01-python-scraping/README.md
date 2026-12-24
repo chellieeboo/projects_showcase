@@ -60,8 +60,6 @@ python -m unittest discover tests
 - **Pure functions for testability.** `fetch_html()` does the network I/O and raises on error; `parse_quotes()` and `parse_next_link()` take HTML and return data with no network calls, so they can be unit-tested against saved fixtures.
 - **BOM for Excel.** The CSV is written with `encoding='utf-8-sig'` so Excel opens it correctly (the `£` symbols and accented characters render properly).
 - **Partial results on mid-loop error.** If a later page fails to fetch, the scraper prints a warning and returns the quotes collected so far rather than throwing everything away.
-- **BOM for Excel.** The CSV is written with `encoding='utf-8-sig'` so Excel opens it correctly (the `£` symbols and accented characters render properly).
-- **Partial results on mid-loop error.** If a later page fails to fetch, the scraper prints a warning and returns the quotes collected so far rather than throwing everything away.
 
 ## What I'd improve next
 
