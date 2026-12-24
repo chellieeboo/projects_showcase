@@ -1,6 +1,8 @@
 # Full scraper outputs (generated, change every run)
 quotes_output.csv
 quotes_output.json
+books_output.csv
+products_output.csv
 
 # Keep *_sample.* tracked (curated snapshots) - no rule needed
 
